@@ -1,4 +1,4 @@
-const CACHE_NAME = "longbox-static-v2";
+const CACHE_NAME = "longbox-static-v3";
 const CORE_ASSETS = [
   "./",
   "index.html",
@@ -9,6 +9,7 @@ const CORE_ASSETS = [
   "pwa.js",
   "scan.js",
   "config.js",
+  "family-vault-auth.js",
   "collection.json",
   "missing.json",
   "manifest.webmanifest",

@@ -364,7 +364,8 @@
     </div>
   </div>
 
-  <script src="config.js?v=2"></script>
+  <script src="config.js?v=3"></script>
+  <script src="family-vault-auth.js?v=1"></script>
   <script>
     const KIND_LABEL = {
       hole: "Hole (skipped)",
@@ -822,8 +823,7 @@
       const res = await fetch(base + "/functions/v1/" + fn, {
         method: "POST",
         headers: {
-          apikey: CFG.SUPABASE_ANON_KEY,
-          Authorization: "Bearer " + CFG.SUPABASE_ANON_KEY,
+          ...(await (window.FamilyVaultAuth ? window.FamilyVaultAuth.headers() : Promise.resolve({ apikey: CFG.SUPABASE_ANON_KEY, Authorization: "Bearer " + CFG.SUPABASE_ANON_KEY }))),
           "Content-Type": "application/json",
           "x-panelbook-pin": pin,
         },
@@ -897,10 +897,7 @@
       if (!CFG.SUPABASE_URL || !CFG.SUPABASE_ANON_KEY) return;
       const base = CFG.SUPABASE_URL.replace(/\/$/, "");
       const table = CFG.OWNED_TABLE || "owned_comics";
-      const headers = {
-        apikey: CFG.SUPABASE_ANON_KEY,
-        Authorization: "Bearer " + CFG.SUPABASE_ANON_KEY,
-      };
+      const headers = await (window.FamilyVaultAuth ? window.FamilyVaultAuth.headers() : Promise.resolve({ apikey: CFG.SUPABASE_ANON_KEY, Authorization: "Bearer " + CFG.SUPABASE_ANON_KEY }));
       let start = 0;
       const page = 1000;
       const live = new Set();
