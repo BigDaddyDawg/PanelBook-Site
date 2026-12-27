@@ -59,8 +59,7 @@
 
   <script src="atmosphere.js?v=2"></script>
   <script src="pwa.js?v=2"></script>
-  <script src="config.js?v=3"></script>
-  <script src="family-vault-auth.js?v=1"></script>
+  <script src="config.js"></script>
   <script>
     /* --- fuzzy series grouping --- */
     function normSeries(s) {
@@ -261,7 +260,10 @@
       if (!CFG.SUPABASE_URL || !CFG.SUPABASE_ANON_KEY) return null;
       const base = CFG.SUPABASE_URL.replace(/\/$/, "");
       const table = CFG.OWNED_TABLE || "owned_comics";
-      const headers = await (window.FamilyVaultAuth ? window.FamilyVaultAuth.headers() : Promise.resolve({ apikey: CFG.SUPABASE_ANON_KEY, Authorization: "Bearer " + CFG.SUPABASE_ANON_KEY }));
+      const headers = {
+        apikey: CFG.SUPABASE_ANON_KEY,
+        Authorization: `Bearer ${CFG.SUPABASE_ANON_KEY}`,
+      };
       const all = [];
       let start = 0;
       const page = 1000;

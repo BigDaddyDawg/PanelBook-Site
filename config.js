@@ -7,7 +7,6 @@ window.PANELBOOK_CONFIG = {
   SCANS_TABLE: "panelbook_scans",
   OWNED_TABLE: "owned_comics",
   COMMIT_FUNCTION: "commit-owned",
+  /* Family PIN — default matches DB seed. Change both together if you rotate. */
+  DEFAULT_COMMIT_PIN: "panelbook",
 };
-
-/* Shared family login (password asked once per phone, never stored here). */
-window.FAMILY_VAULT = { url: window.PANELBOOK_CONFIG.SUPABASE_URL, anonKey: window.PANELBOOK_CONFIG.SUPABASE_ANON_KEY };

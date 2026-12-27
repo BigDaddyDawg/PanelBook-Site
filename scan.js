@@ -122,7 +122,10 @@
     try {
       const base = CFG.SUPABASE_URL.replace(/\/$/, "");
       const table = CFG.OWNED_TABLE || "owned_comics";
-      const headers = await (window.FamilyVaultAuth ? window.FamilyVaultAuth.headers() : Promise.resolve({ apikey: CFG.SUPABASE_ANON_KEY, Authorization: "Bearer " + CFG.SUPABASE_ANON_KEY }));
+      const headers = {
+        apikey: CFG.SUPABASE_ANON_KEY,
+        Authorization: `Bearer ${CFG.SUPABASE_ANON_KEY}`,
+      };
       // Paginate — PostgREST defaults to 1000
       let start = 0;
       const page = 1000;
@@ -1328,7 +1331,7 @@
       const saved = localStorage.getItem(PIN_KEY);
       if (saved) return saved;
     } catch (_) {}
-    return "";
+    return CFG.DEFAULT_COMMIT_PIN || "";
   }
 
   function clearCommitPick() {
@@ -1380,7 +1383,8 @@
     const res = await fetch(`${base}/functions/v1/${fn}`, {
       method: "POST",
       headers: {
-        ...(await (window.FamilyVaultAuth ? window.FamilyVaultAuth.headers() : Promise.resolve({ apikey: CFG.SUPABASE_ANON_KEY, Authorization: `Bearer ${CFG.SUPABASE_ANON_KEY}` }))),
+        apikey: CFG.SUPABASE_ANON_KEY,
+        Authorization: `Bearer ${CFG.SUPABASE_ANON_KEY}`,
         "Content-Type": "application/json",
         "x-panelbook-pin": pin,
       },

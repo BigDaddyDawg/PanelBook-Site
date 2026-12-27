@@ -1,7 +1,7 @@
 (function registerLongboxPwa() {
   if (!("serviceWorker" in navigator)) return;
 
-  const SW_URL = "service-worker.js?v=3";
+  const SW_URL = "service-worker.js?v=2";
 
   window.addEventListener("load", () => {
     navigator.serviceWorker
